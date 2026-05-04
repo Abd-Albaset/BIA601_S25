@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/* إلغاء تأثير المتصفح على autofill للحفاظ على ألوان التصميم الداكن */
+input:-webkit-autofill,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0px 1000px #0B0E11 inset !important; /* نفس bg-dark-primary */
+    -webkit-text-fill-color: #EAECEF !important; /* نفس text-primary */
+    transition: background-color 9999s ease-in-out 0s !important;
+}
+
+/* تأكيد نفس الألوان عند الفوكس */
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0px 1000px #0B0E11 inset !important;
+    -webkit-text-fill-color: #EAECEF !important;
+}
+
+:root {
+    --color-primary-bg: #FFFFFF;        /* General background */
+    --color-secondary-bg: #F3F4F6;      /* Lighter background for elements (e.g., header/footer) */
+    --color-element-bg: #E5E7EB;        /* Background for cards/inputs */
+    --color-border: #D1D5DB;            /* Border/Separator color */
+
+    --color-primary-text: #1F2937;      /* Main text (dark gray/black) */
+    --color-secondary-text: #4B5563;    /* Secondary text */
+    --color-tertiary-text: #6B7280;     /* Least important text */
+}
+
+/* Dark Mode Overrides (Applied when the `dark` class is present) */
+.dark {
+    /* Use the existing colors from tailwind.config.js */
+    --color-primary-bg: #0B0E11;        /* dark-primary */
+    --color-secondary-bg: #181A20;      /* dark-secondary */
+    --color-element-bg: #202630;        /* card-bg */
+    --color-border: #333B47;            /* border-line */
+
+    --color-primary-text: #EAECEF;      /* text-primary */
+    --color-secondary-text: #929AA5;    /* text-secondary */
+    --color-tertiary-text: #707A8A;     /* text-tertiary */
+}
+
+/*@media (min-width: 768px) {*/
+/*    .mySwiper {*/
+/*        height: 500px !important; !* استخدم الارتفاع الذي تريده للكمبيوتر *!*/
+/*    }*/
+/*}*/
